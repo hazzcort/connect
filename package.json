@@ -10,6 +10,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "http-server": "^14.1.1"
+    "eslint-typegen": "^2.3.0",
+    "http-server": "^14.1.1",
+    "react-vite-tailwind": "^1.0.1"
   }
 }
