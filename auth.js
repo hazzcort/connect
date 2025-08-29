@@ -34,7 +34,8 @@ class ReplitAuth {
       const response = await fetch(`${this.baseURL}/api/auth/user`, {
         headers: {
           'Authorization': `Bearer ${this.token}`
-        }
+        },
+        timeout: 10000 // 10 second timeout
       });
       
       if (response.ok) {
@@ -42,11 +43,17 @@ class ReplitAuth {
         this.notifyAuthStateChange();
         return true;
       } else {
+        console.warn('Token validation failed with status:', response.status);
         this.logout();
         return false;
       }
     } catch (error) {
       console.error('Token validation failed:', error);
+      // Don't logout on network errors, just log the error
+      if (error.name === 'TypeError' && error.message.includes('fetch')) {
+        console.warn('Network error during token validation, keeping user logged in');
+        return false;
+      }
       this.logout();
       return false;
     }

@@ -10,7 +10,13 @@ const users = new Map();
 const sessions = new Map();
 
 app.use(cors({
-  origin: ['http://localhost:5000', 'http://127.0.0.1:5000', /\.replit\.dev$/],
+  origin: [
+    'http://localhost:5000', 
+    'http://127.0.0.1:5000', 
+    /\.replit\.dev$/,
+    /\.repl\.co$/,
+    /\.replit\.app$/
+  ],
   credentials: true
 }));
 app.use(express.json());
