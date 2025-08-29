@@ -10,8 +10,12 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
     "eslint-typegen": "^2.3.0",
+    "express": "^5.1.0",
     "http-server": "^14.1.1",
-    "react-vite-tailwind": "^1.0.1"
+    "react-vite-tailwind": "^1.0.1",
+    "uuid": "^11.1.0"
   }
 }
