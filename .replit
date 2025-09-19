@@ -4,6 +4,7 @@ expertMode = true
 
 [nix]
 channel = "stable-25_05"
+packages = ["vue", "vue-language-server", "openssh", "nano"]
 
 [workflows]
 runButton = "Project"
